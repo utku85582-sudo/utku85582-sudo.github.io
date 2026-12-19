@@ -1,36 +1,284 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CevapBurda</title>
-    <style>
-        body {
-            margin: 0;
-            background: #10111b;
-            color: white;
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-        h1 {
-            font-size: 48px;
-            color: #8b7cff;
-        }
-        p {
-            color: #aaa;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cevap Burada | 9. Sınıf</title>
+<meta name="claude:search" content="Cevap Burada sitesi için 9. sınıf ders kitapları sayfası. Tarih, Türk Dili ve Edebiyatı, Matematik, Fizik, Biyoloji ve Coğrafya kitaplarını kart görünümünde gösterir.">
+<style>
+  :root {
+    color-scheme: light;
+    --red: #8b1a2b;
+    --text: #222;
+    --bg: #ffffff;
+    --muted: #666;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --red: #d9485f;
+    --text: #f0f0f0;
+    --bg: #141414;
+    --muted: #aaa;
+  }
+
+  header.wrap { position: relative; }
+  .theme { position: absolute; top: 10px; right: 20px; z-index: 5; }
+  .theme-btn {
+    background: none;
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font: 600 13px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .theme-btn .arrow { font-size: 10px; transition: transform 0.2s ease; }
+  .theme-btn[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .theme-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 140px;
+    background: var(--bg);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    padding: 4px;
+  }
+  .theme-menu[hidden] { display: none; }
+  .theme-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 4px;
+    font: 14px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+  }
+  .theme-menu button:hover { background: rgba(127,127,127,0.15); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  header .brand {
+    padding: 14px 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .rule {
+    height: 2px;
+    background: var(--red);
+    width: 100%;
+  }
+
+  .grade {
+    text-align: right;
+    font-weight: 800;
+    color: var(--red);
+    font-size: 16px;
+    padding: 10px 0;
+  }
+
+  .books {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    padding: 30px 0 36px;
+    align-items: start;
+  }
+
+  .book {
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+  }
+  .book:hover, .book:focus-visible {
+    transform: translateY(-4px);
+    outline: none;
+  }
+
+  .cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 900;
+    text-align: center;
+  }
+  .cover .title {
+    font-size: clamp(16px, 2.2vw, 24px);
+    line-height: 1.05;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    z-index: 1;
+  }
+  .cover .small {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 6px;
+    z-index: 1;
+  }
+  .cover .badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    color: #333;
+    font: 700 12px Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tarih { background: linear-gradient(180deg, #e8dcc2 0%, #b89b6a 60%, #7d6a4a 100%); color: #7a1f1f; }
+  .turk  { background: linear-gradient(180deg, #2f3a4a 0%, #4a5a6e 60%, #c9c3b5 100%); }
+  .mat   { background: linear-gradient(180deg, #2a7f86 0%, #1f5f66 100%); }
+  .fizik { background: linear-gradient(180deg, #1c6fa0 0%, #0d4a70 100%); }
+  .biyo  { background: linear-gradient(180deg, #a8d1e8 0%, #7fb86a 60%, #2a6fd6 100%); }
+  .cog   { background: linear-gradient(180deg, #0b2a4a 0%, #1d4f7c 60%, #e5f0ff 100%); }
+
+  .book-name {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  footer {
+    padding: 0 0 30px;
+  }
+
+  @media (max-width: 960px) {
+    .books { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  }
+  @media (max-width: 560px) {
+    .books { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .wrap { padding: 0 14px; }
+    .grade { font-size: 14px; }
+  }
+</style>
 </head>
 <body>
-    <main>
-        <h1>CevapBurda</h1>
-        <p>Aradığın cevap burada.</p>
-        <p>Çok yakında!</p>
-    </main>
+  <header class="wrap">
+    <div class="theme">
+      <button class="theme-btn" id="themeBtn" type="button" aria-expanded="false" aria-haspopup="true">Tema ayarları <span class="arrow">▼</span></button>
+      <div class="theme-menu" id="themeMenu" hidden>
+        <button type="button" data-theme="light">Açık</button>
+        <button type="button" data-theme="dark">Koyu</button>
+      </div>
+    </div>
+    <div class="brand">CEVAP BURADA.DEV</div>
+    <div class="rule"></div>
+    <div class="grade">9. Sınıf</div>
+  </header>
+
+  <main class="wrap">
+    <section class="books" aria-label="9. sınıf kitapları">
+      <a class="book" href="#tarih">
+        <div class="cover tarih">
+          <div class="title">TARİH</div>
+          <div class="small">9. Sınıf</div>
+        </div>
+        <div class="book-name">Tarih</div>
+      </a>
+
+      <a class="book" href="#turk-dili">
+        <div class="cover turk">
+          <div class="title">Türk Dili ve Edebiyatı</div>
+          <div class="badge">9</div>
+        </div>
+        <div class="book-name">Türk Dili ve Edebiyatı</div>
+      </a>
+
+      <a class="book" href="#matematik">
+        <div class="cover mat">
+          <div class="title">Matematik</div>
+          <div class="badge">9</div>
+        </div>
+        <div class="book-name">Matematik</div>
+      </a>
+
+      <a class="book" href="#fizik">
+        <div class="cover fizik">
+          <div class="title">FİZİK<br>9.</div>
+          <div class="small">SINIF</div>
+        </div>
+        <div class="book-name">Fizik</div>
+      </a>
+
+      <a class="book" href="#biyoloji">
+        <div class="cover biyo">
+          <div class="title">Biyoloji</div>
+          <div class="badge">9</div>
+        </div>
+        <div class="book-name">Biyoloji</div>
+      </a>
+
+      <a class="book" href="#cografya">
+        <div class="cover cog">
+          <div class="title">Coğrafya</div>
+          <div class="small">9. Sınıf</div>
+        </div>
+        <div class="book-name">Coğrafya</div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="rule"></div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      var menu = document.getElementById('themeMenu');
+      btn.addEventListener('click', function () {
+        var open = menu.hidden;
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('button[data-theme]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.documentElement.setAttribute('data-theme', b.getAttribute('data-theme'));
+          menu.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
